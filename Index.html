@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vintage Wholesale Supply LTD | Temporarily Unavailable</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f7fafc;
+            color: #1a202c;
+        }
+        .header-bg {
+            background-color: #1d423c;
+        }
+        .header-text {
+            color: #ffffff;
+        }
+        .product-card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .checkout-button {
+            background-color: #38a169;
+            color: #ffffff;
+            transition: background-color 0.3s;
+        }
+        .checkout-button:hover {
+            background-color: #2f855a;
+        }
+        .modal {
+            background-color: rgba(0, 0, 0, 0.7);
+        }
+        .modal-content {
+            background-color: #ffffff;
+        }
+        .cart-sidebar {
+            width: 100%;
+            max-width: 400px;
+            right: -400px; /* Initially hidden */
+            transition: right 0.3s ease-in-out;
+            z-index: 50;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        @media (max-width: 640px) {
+            .cart-sidebar {
+                width: 100%;
+                max-width: none;
+                right: -100%;
+            }
+            .cart-sidebar.open {
+                right: 0;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 relative">
+
+    <!-- Header -->
+    <header class="header-bg p-4 shadow-lg sticky top-0 z-40">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-2xl font-bold header-text">Vintage Wholesale Supply</h1>
+            <div class="relative">
+                <button id="checkout-btn" class="checkout-button px-6 py-2 rounded-full font-semibold focus:outline-none flex items-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M3 1a1 1 0 000 2h1a2 2 0 012 2v2a2 2 0 01-2 2H3a2 2 0 01-2-2V5a2 2 0 012-2h1zm14 0a1 1 0 000 2h1a2 2 0 012 2v2a2 2 0 01-2 2H17a2 2 0 01-2-2V5a2 2 0 012-2h1z" />
+                        <path fill-rule="evenodd" d="M10 2a1 1 0 00-1 1v1a1 1 0 002 0V3a1 1 0 00-1-1zM5 5a3 3 0 00-3 3v2a3 3 0 003 3h10a3 3 0 003-3V8a3 3 0 00-3-3H5zm0 1h10a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Checkout</span>
+                    <span id="cart-count" class="bg-red-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto p-4 mt-8">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-center mb-12 text-gray-900">WHOLESALE VINTAGE CLOTHING</h2>
+
+        <!-- Products Grid -->
+        <div id="product-list" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- Product cards will be dynamically added here by JavaScript -->
+        </div>
+
+        <!-- Featured Section -->
+        <section class="mt-20">
+            <h3 class="text-2xl font-bold text-center mb-8 text-gray-900">Featured Bundles</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Featured product cards will be dynamically added here -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-300 py-10 mt-20">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 px-4">
+            <!-- Company Info -->
+            <div>
+                <h4 class="text-xl font-bold mb-4 text-white">Vintage Wholesale Supply</h4>
+                <p class="text-sm">
+                    Your trusted source for high-quality vintage wholesale clothing. We offer curated bundles and individual pieces for your business.
+                </p>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="text-xl font-bold mb-4 text-white">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition duration-300">Home</a></li>
+                    <li><a href="#" class="hover:text-white transition duration-300">Shop</a></li>
+                    <li><a href="#" class="hover:text-white transition duration-300">About Us</a></li>
+                    <li><a href="#" class="hover:text-white transition duration-300">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Follow Us -->
+            <div>
+                <h4 class="text-xl font-bold mb-4 text-white">Follow Us</h4>
+                <ul class="space-y-2 text-sm">
+                    <li>
+                        <a href="https://www.tiktok.com/@vintage_supply_group?_t=ZS-8yY5nub9PSJ&_r=1" target="_blank" class="hover:text-white transition duration-300 flex items-center">
+                            <svg class="h-5 w-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525 21.84a.975.975 0 01-.975-.975V11.2a.975.975 0 01.975-.975h2.176a.975.975 0 01.975.975v8.52a.975.975 0 01-.975.975h-2.176zm1.144-1.931a.975.975 0 01.975.975v1.95a.975.975 0 01-.975.975H4.25a.975.975 0 01-.975-.975v-1.95a.975.975 0 01.975-.975h9.419zm1.173-6.666a.975.975 0 01.975.975v1.95a.975.975 0 01-.975.975H4.25a.975.975 0 01-.975-.975v-1.95a.975.975 0 01.975-.975h10.518zm1.096-3.84a.975.975 0 01.975.975v1.95a.975.975 0 01-.975.975H4.25a.975.975 0 01-.975-.975v-1.95a.975.975 0 01.975-.975h10.457zM20.25 7.158a.975.975 0 01.975.975v1.95a.975.975 0 01-.975.975H4.25a.975.975 0 01-.975-.975v-1.95a.975.975 0 01.975-.975h16z"></path><path d="M11.666 0A12 12 0 000 12c0 6.627 5.373 12 12 12s12-5.373 12-12A12 12 0 0011.666 0z" fill="currentColor"></path></svg>
+                            TikTok
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Copyright -->
+            <div class="col-span-1 md:col-span-4 text-center mt-8 border-t border-gray-700 pt-8">
+                <p class="text-sm">&copy; 2024 Vintage Wholesale Supply LTD. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="cart-sidebar fixed top-0 h-full bg-white shadow-2xl p-6 overflow-y-auto">
+        <div class="flex justify-between items-center mb-6 border-b pb-4">
+            <h3 class="text-2xl font-bold">Your Cart</h3>
+            <button id="close-cart-btn" class="text-gray-500 hover:text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+        <div id="cart-items" class="space-y-4 mb-6">
+            <!-- Cart items will be rendered here -->
+        </div>
+        <div class="border-t pt-4">
+            <div class="flex justify-between items-center text-xl font-bold mb-4">
+                <span>Total:</span>
+                <span id="cart-total">£0.00 GBP</span>
+            </div>
+            <button id="proceed-to-checkout-btn" class="w-full py-3 bg-green-600 text-white font-bold rounded-full hover:bg-green-700 transition duration-300">
+                Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal (for "Temporarily Unavailable" message) -->
+    <div id="checkout-modal" class="modal fixed inset-0 flex items-center justify-center hidden z-50">
+        <div class="modal-content p-8 rounded-lg shadow-2xl max-w-lg w-full text-center m-4">
+            <h3 class="text-3xl font-bold text-red-600 mb-4">Temporarily Unavailable</h3>
+            <p class="text-lg text-gray-700 mb-6">
+                Unfortunately, online checkout is currently unavailable.
+            </p>
+            <p class="text-xl font-semibold mb-6">
+                Please DM us on TikTok to place your order!
+            </p>
+            <a href="https://www.tiktok.com/@vintage_supply_group?_t=ZS-8yY5nub9PSJ&_r=1" target="_blank" class="block w-full py-3 px-6 bg-blue-600 text-white font-bold rounded-full hover:bg-blue-700 transition duration-300">
+                DM Us on TikTok
+            </a>
+            <button id="close-message-modal-btn" class="mt-4 text-gray-500 hover:text-gray-700 font-medium transition duration-300">Close</button>
+        </div>
+    </div>
+
+    <script defer>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Base product prices in GBP for consistency
+            const products = [
+                { name: "50x LEVI’S LEE WRANGLER WOMEN'S CORDUROY JEANS", price: 300, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/LLWLADIESCORDURAYPANT.png?v=1727793821&width=533", discount: "17% OFF" },
+                { name: "30x Carhartt Mix", price: 300, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/30xCARHARTTMIX.png?v=1753275029&width=533" },
+                { name: "DICKIES WOMEN'S MIX", price: 140, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/DICKIESWOMENSMIX.png?v=1753275029&width=533" },
+                { name: "10x Levi's 501s", price: 200, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/10x501s.png?v=1753275029&width=533" },
+                { name: "50x Women's Branded Mix", price: 140, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/50xWomensBrandedMix.png?v=1753275029&width=533" },
+                { name: "Women's Branded T-Shirt Mix", price: 100, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/WOMENSBRANDEDTSHIRTMIX.png?v=1753275029&width=533" },
+                { name: "Workwear BUNDLE", price: 150, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/WorkwearBUNDLE.png?v=1753275029&width=533" },
+                { name: "Dickies Branded", price: 200, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/DickiesBranded.png?v=1753275029&width=533" },
+                { name: "15x Workwear Jackets", price: 250, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/IMG_1079.png?v=1748232230&width=533" },
+                { name: "10x Vintage Ralph Lauren Polos", price: 180, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/IMG_1080.png?v=1748232230&width=533" },
+                { name: "Women's Denim Jackets", price: 120, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/IMG_1081.png?v=1748232230&width=533" },
+                { name: "Vintage Sports Jerseys", price: 160, image: "https://vintagewholesalesupplyltd.com/cdn/shop/files/IMG_1082.png?v=1748232230&width=533" }
+            ];
+
+            // Currency mapping with hardcoded exchange rates for demonstration
+            const currencyMapping = {
+                'GB': { symbol: '£', code: 'GBP', rate: 1.00 },
+                'US': { symbol: '$', code: 'USD', rate: 1.25 },
+                'NG': { symbol: '₦', code: 'NGN', rate: 1500 },
+                'JP': { symbol: '¥', code: 'JPY', rate: 190.00 }
+            };
+
+            let currentCurrency = currencyMapping['GB']; // Default currency
+
+            // Fetch user's country code based on IP address
+            async function fetchUserCountry() {
+                try {
+                    // Changed to HTTPS to prevent "Mixed Content" errors and "Failed to fetch" issues
+                    const response = await fetch('https://ip-api.com/json');
+                    const data = await response.json();
+                    if (data && data.countryCode && currencyMapping[data.countryCode]) {
+                        currentCurrency = currencyMapping[data.countryCode];
+                        console.log(`Detected country: ${data.country}, using currency: ${currentCurrency.code}`);
+                    } else {
+                        console.log("Could not detect country or country not in mapping. Defaulting to GBP.");
+                    }
+                } catch (error) {
+                    console.error("Failed to fetch location data, defaulting to GBP:", error);
+                }
+            }
+
+            // Initialize a shopping cart array to hold products
+            let cart = [];
+
+            // Get DOM elements
+            const productList = document.getElementById('product-list');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const cartSidebar = document.getElementById('cart-sidebar');
+            const closeCartBtn = document.getElementById('close-cart-btn');
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            const cartCountElement = document.getElementById('cart-count');
+            const proceedToCheckoutBtn = document.getElementById('proceed-to-checkout-btn');
+            const checkoutModal = document.getElementById('checkout-modal');
+            const closeMessageModalBtn = document.getElementById('close-message-modal-btn');
+
+            // Function to format the price string
+            function formatPrice(priceInGbp) {
+                const convertedPrice = priceInGbp * currentCurrency.rate;
+                return `${currentCurrency.symbol}${convertedPrice.toFixed(2)} ${currentCurrency.code}`;
+            }
+
+            // Function to render products
+            function renderProducts() {
+                productList.innerHTML = '';
+                products.forEach((product, index) => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'bg-white rounded-xl overflow-hidden product-card hover:scale-105 transition-transform duration-300 relative';
+                    
+                    let discountBadge = '';
+                    if (product.discount) {
+                        discountBadge = `<span class="absolute top-2 right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full">${product.discount}</span>`;
+                    }
+
+                    productCard.innerHTML = `
+                        <div class="relative pb-[100%] overflow-hidden">
+                            <img src="${product.image}" alt="${product.name}" class="absolute h-full w-full object-cover">
+                        </div>
+                        <div class="p-4">
+                            <h3 class="text-lg font-semibold mb-1">${product.name}</h3>
+                            <p class="text-xl font-bold text-gray-900">${formatPrice(product.price)}</p>
+                            ${discountBadge}
+                            <button class="mt-4 w-full py-2 bg-green-600 text-white font-semibold rounded-full hover:bg-green-700 transition duration-300 add-to-cart" data-product-index="${index}">
+                                Add to cart
+                            </button>
+                        </div>
+                    `;
+                    productList.appendChild(productCard);
+                });
+
+                // Attach event listeners to all "Add to cart" buttons
+                document.querySelectorAll('.add-to-cart').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const productIndex = parseInt(e.target.getAttribute('data-product-index'));
+                        const productToAdd = products[productIndex];
+                        cart.push(productToAdd);
+                        renderCart();
+                        cartSidebar.classList.add('open');
+                    });
+                });
+            }
+
+            // Function to render the cart sidebar content
+            function renderCart() {
+                cartItemsContainer.innerHTML = ''; // Clear existing items
+                let total = 0;
+                
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-center text-gray-500">Your cart is empty.</p>';
+                } else {
+                    cart.forEach((item, index) => {
+                        const cartItem = document.createElement('div');
+                        cartItem.className = 'flex items-center justify-between bg-gray-100 p-3 rounded-lg';
+                        cartItem.innerHTML = `
+                            <div class="flex items-center space-x-3">
+                                <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                                <div>
+                                    <h4 class="text-sm font-semibold">${item.name}</h4>
+                                    <p class="text-sm text-gray-600">${formatPrice(item.price)}</p>
+                                </div>
+                            </div>
+                            <button class="text-red-500 hover:text-red-700 remove-from-cart" data-item-index="${index}">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        `;
+                        cartItemsContainer.appendChild(cartItem);
+                        total += item.price;
+                    });
+                }
+                
+                cartTotalElement.textContent = formatPrice(total);
+                cartCountElement.textContent = cart.length;
+
+                // Attach event listeners to remove buttons
+                document.querySelectorAll('.remove-from-cart').forEach(button => {
+                    button.addEventListener('click', (e) => {
+                        const itemIndex = parseInt(e.target.closest('button').getAttribute('data-item-index'));
+                        cart.splice(itemIndex, 1);
+                        renderCart();
+                    });
+                });
+            }
+
+            // Event listener for the "Checkout" button in the header
+            checkoutBtn.addEventListener('click', () => {
+                cartSidebar.classList.add('open');
+            });
+
+            // Event listener for the "Close" button in the cart sidebar
+            closeCartBtn.addEventListener('click', () => {
+                cartSidebar.classList.remove('open');
+            });
+
+            // Event listener for the "Proceed to Checkout" button in the cart sidebar
+            proceedToCheckoutBtn.addEventListener('click', () => {
+                if (cart.length > 0) {
+                    checkoutModal.classList.remove('hidden');
+                } else {
+                    alert("Your cart is empty. Please add items to proceed.");
+                }
+            });
+
+            // Event listener to close the final message modal
+            closeMessageModalBtn.addEventListener('click', () => {
+                checkoutModal.classList.add('hidden');
+            });
+
+            // Event listener to close modal when clicking outside of it
+            checkoutModal.addEventListener('click', (e) => {
+                if (e.target.id === 'checkout-modal') {
+                    checkoutModal.classList.add('hidden');
+                }
+            });
+
+            // Initialize the app
+            function init() {
+                // Fetch user country first, then render the page after the promise resolves
+                fetchUserCountry().then(() => {
+                    renderProducts();
+                    renderCart();
+                });
+            }
+            
+            init();
+        });
+    </script>
+</body>
+</html>
